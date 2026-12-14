@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CricketPulse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CricketPulse</h1>
+    <p>T20 first-innings score predictor</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="match-form" novalidate>
+        <label>Batting team
+          <select id="batting" required></select>
+        </label>
+        <label>Bowling team
+          <select id="bowling" required></select>
+        </label>
+        <label class="full">Pitch type
+          <select id="pitch">
+            <option value="180">Batting friendly</option>
+            <option value="165" selected>Balanced</option>
+            <option value="145">Bowling friendly</option>
+          </select>
+        </label>
+        <label>Overs completed
+          <input type="number" id="overs" min="0.1" max="20" step="0.1" placeholder="e.g. 10.3" required>
+        </label>
+        <label>Current runs
+          <input type="number" id="runs" min="0" max="400" step="1" placeholder="e.g. 85" required>
+        </label>
+        <label class="full">Wickets fallen
+          <input type="number" id="wickets" min="0" max="10" step="1" placeholder="e.g. 2" required>
+        </label>
+        <p id="error" class="full" role="alert"></p>
+        <button type="submit" class="full">Predict score</button>
+      </form>
+    </section>
+
+    <section class="card result" id="result" aria-live="polite" hidden>
+      <h2 id="match-title"></h2>
+      <p class="score" id="score"></p>
+      <p id="range"></p>
+      <p id="rate"></p>
+    </section>
+  </main>
+
+  <footer>Estimates use a simple formula and are for learning only.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
